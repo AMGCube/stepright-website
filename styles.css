@@ -1269,3 +1269,138 @@ p {
 .why-how .d { display: block; margin-top: 3px; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.84); }
 
 .hero-phone { margin: 12px 0 0; font-size: 14px; color: rgba(255,255,255,0.8); }
+
+/* ===== 2026-11-30 design refresh: type + less boxes ===== */
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-wdth.woff2") format("woff2-variations"),
+       url("/assets/fonts/archivo-wdth.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("/assets/fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3f1ec;
+  --ink: #14202e;
+  --muted: #5e6875;
+  --line: rgba(20, 32, 46, 0.16);
+  --rule: 2px solid var(--ink);
+  --mono: "Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3,
+.tb-title, .tb-num, .brand strong {
+  font-family: var(--display);
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+h1, h2 { font-weight: 800; }
+
+/* mono for codes, labels, numbers */
+.brand small, .step-label, .q-n, .colour-name, .tb-label, .dealer-label,
+.scene-code, .scene-rendered, .page-hero .crumb, .hero-points span {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* header: flush full-width bar with a yellow edge, like the box label */
+.site-header {
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: none;
+  padding: 14px max(20px, calc((100% - 1180px) / 2));
+  box-shadow: none;
+  backdrop-filter: none;
+  border-bottom: 3px solid var(--yellow);
+}
+.site-nav { font-weight: 600; gap: 28px; }
+.nav-cta { border-color: var(--yellow); color: var(--yellow); }
+.nav-cta:hover { background: var(--yellow); color: var(--navy); }
+
+/* home hero */
+.hero h1 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; }
+.hero-points { border-top: 1px solid rgba(255,255,255,0.22); padding-top: 16px; gap: 14px 28px; }
+.hero-points li { border-left: 0; padding-left: 0; }
+.hero-points span { margin-top: 3px; color: rgba(255,255,255,0.74); font-size: 12px; }
+.hero-brand-block .button.primary { justify-self: start; margin-top: 8px; padding: 0 26px; }
+.hero-line { margin-top: 26px; }
+
+/* section titles */
+.intro h2, .section-heading h2, #how-to-buy h2, #why-this-spec h2, .contact h2, .sec-title {
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.02;
+}
+
+/* colour cards: no box, just the board and its label */
+.colour-card { border: 0; background: transparent; padding: 0 0 6px; }
+.swatch { height: 220px; border: 0; }
+.card-foot { margin: 12px 0 0; padding-top: 10px; border-top: var(--rule); }
+.colour-card h3 { margin: 0 0 4px; font-size: 18px; }
+.colour-name { margin: 0; color: var(--muted); font-size: 12px; }
+.card-foot button, .card-foot .view-room {
+  border: 0; padding: 0; background: none; color: var(--navy);
+  font: 600 13px/1.2 var(--display); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+
+/* steps: rules instead of cards */
+.step { border: 0; border-top: var(--rule); background: transparent; padding: 16px 0 0; }
+.step-label { color: var(--muted); font-size: 11px; }
+.step h3 { margin: 10px 0 6px; font-size: 22px; }
+
+/* contact */
+.dealer-panel { border: 0; border-top: var(--rule); background: transparent; padding: 16px 0 0; }
+.dealer-panel h3, .dealer-panel .location { font-family: var(--display); }
+
+/* trade page: four facts as a ruled row */
+.trade-points { gap: 28px; }
+.tp { border: 0; border-top: var(--rule); background: transparent; padding: 16px 0 0; }
+.tp h3 { font-size: 18px; color: var(--ink); margin-bottom: 8px; }
+.tp p { color: var(--muted); font-size: 15px; }
+
+/* why block: story open on the page, navy panel stays */
+.why-box { border: 0; background: transparent; gap: 0; }
+.why-story { padding: 8px clamp(0px, 4vw, 56px) 8px 0; }
+.why-story h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.02; }
+.why-how .n { font-family: var(--mono); font-weight: 500; }
+.why-how h3 { font-size: 20px; }
+
+/* questions */
+.qlist { border-top: var(--rule); }
+.q-n { color: var(--muted); font-weight: 500; }
+.q-t { font-weight: 600; }
+.q[open] { background: transparent; }
+.q-x { color: var(--ink); }
+
+/* closing CTA: navy strip */
+.guide-cta { border: 0; background: var(--navy); color: #fff; padding: 28px 32px; }
+.guide-cta h3 { font-size: 24px; color: #fff; }
+.guide-cta p { color: rgba(255,255,255,0.78); font-size: 14px; }
+.guide-cta a:not(.button) { color: var(--yellow); }
+
+.guide-cat { border-color: var(--ink); background: transparent; }
+
+@media (max-width: 640px) {
+  .site-header { padding: 12px 14px; }
+  .swatch { height: 150px; }
+  .trade-points { gap: 22px; }
+  .why-story { padding: 0 0 28px; }
+  .guide-cta { padding: 24px 20px; }
+  .hero-brand-block .button.primary { justify-self: stretch; }
+}
