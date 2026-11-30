@@ -1253,8 +1253,17 @@ p {
 .trade-line { margin-top: 14px; font-weight: 700; }
 .trade-line a { border-bottom: 1px solid var(--yellow); }
 
-.why p { max-width: 68ch; margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: var(--ink); }
-.why h3 { margin: 28px 0 12px; font-size: 18px; font-weight: 800; color: var(--navy); }
-.why .how { max-width: 68ch; margin: 0; padding-left: 1.2em; }
-.why .how li { margin: 0 0 10px; font-size: 16px; line-height: 1.6; color: var(--ink); }
-.why .how strong { color: var(--navy); }
+.why-box { display: flex; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); }
+.why-story { flex: 1 1 420px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 3.5vw, 40px); }
+.why-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--link); }
+.why-story h2 { margin: 0 0 16px; font-size: clamp(24px, 2.8vw, 32px); font-weight: 800; line-height: 1.15; }
+.why-story p { margin: 0 0 12px; max-width: 52ch; font-size: 16px; line-height: 1.65; color: var(--ink); }
+.why-story .why-proof { margin: 0; font-weight: 700; color: var(--navy); }
+.why-how { flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: var(--navy); color: #fff; padding: clamp(24px, 3.5vw, 40px); }
+.why-how h3 { margin: 0 0 18px; font-size: 18px; font-weight: 800; color: var(--yellow); }
+.why-how ol { list-style: none; margin: 0; padding: 0; }
+.why-how li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; padding: 0 0 14px; margin: 0 0 14px; border-bottom: 1px solid rgba(255,255,255,0.16); }
+.why-how li:last-child { padding: 0; margin: 0; border-bottom: 0; }
+.why-how .n { padding-top: 2px; font-size: 13px; font-weight: 800; color: var(--yellow); }
+.why-how strong { display: block; font-size: 16px; }
+.why-how .d { display: block; margin-top: 3px; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.84); }
