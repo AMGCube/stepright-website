@@ -1236,3 +1236,19 @@ p {
     grid-template-columns: 1fr;
   }
 }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.sec-title { margin: 0 0 18px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; }
+.trade-points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tp { background: var(--surface); border: 1px solid var(--line); padding: 20px; }
+.tp h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--navy); }
+.tp p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+@media (max-width: 900px) { .trade-points { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .trade-points { grid-template-columns: 1fr; }
+  .hero-actions .button { width: 100%; text-align: center; }
+}
+
+.install-line { margin-top: 14px; color: var(--muted); }
+.trade-line { margin-top: 14px; font-weight: 700; }
+.trade-line a { border-bottom: 1px solid var(--yellow); }
