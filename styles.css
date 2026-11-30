@@ -1426,3 +1426,10 @@ h1, h2 { font-weight: 800; }
   .swatch-strip img { height: 80px; }
   .site-nav a[href="/colours/"] { display: none; }
 }
+
+@media (max-width: 640px) {
+  .scene-stage img { height: 100%; }
+}
+
+.contact-alt { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.contact-alt a { text-decoration: underline; text-underline-offset: 3px; }
