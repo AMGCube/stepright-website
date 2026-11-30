@@ -1,10 +1,10 @@
 const HERO_SCENES = [
-  { code: "802", name: "Spotted Gum", img: "./assets/scene-802.jpg" },
-  { code: "805", name: "Blackbutt", img: "./assets/scene-805.jpg" },
-  { code: "806", name: "Taupe Oak", img: "./assets/scene-806.jpg" },
-  { code: "807", name: "Honey Oak", img: "./assets/scene-807.jpg" },
-  { code: "808", name: "Sandy Oak", img: "./assets/scene-808.jpg" },
-  { code: "809", name: "Linen Oak", img: "./assets/scene-809.jpg" },
+  { code: "802", name: "Spotted Gum", img: "/assets/scene-802.jpg" },
+  { code: "805", name: "Blackbutt", img: "/assets/scene-805.jpg" },
+  { code: "806", name: "Taupe Oak", img: "/assets/scene-806.jpg" },
+  { code: "807", name: "Honey Oak", img: "/assets/scene-807.jpg" },
+  { code: "808", name: "Sandy Oak", img: "/assets/scene-808.jpg" },
+  { code: "809", name: "Linen Oak", img: "/assets/scene-809.jpg" },
 ];
 
 const header = document.querySelector("[data-header]");
@@ -121,7 +121,7 @@ if (HERO_SCENES.length && heroImage && heroProduct) {
       scenes = scenes.filter((item) => item !== scene);
       if (!scenes.length) {
         controls.remove();
-        heroImage.src = "./assets/hero-spc-flooring.jpg";
+        heroImage.src = "/assets/hero-spc-flooring.jpg";
         heroImage.alt = "Timber-look hybrid flooring in a living and dining room";
         return;
       }
@@ -141,7 +141,7 @@ if (HERO_SCENES.length && heroImage && heroProduct) {
     }
     stopAutoplay();
     show(index);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    heroProduct.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
   previous.addEventListener("click", () => {
@@ -235,4 +235,12 @@ if (guideQuestions.length) {
   }
 
   window.addEventListener("hashchange", () => openQuestion(window.location.hash.slice(1)));
+}
+
+const shareFor = (new URLSearchParams(window.location.search).get("for") || "").trim().slice(0, 60);
+if (shareFor && document.body.classList.contains("page-colours")) {
+  document.body.classList.add("is-shared");
+  document.querySelectorAll("[data-share-name]").forEach((el) => { el.textContent = shareFor; });
+  const brand = document.querySelector(".brand");
+  if (brand) { brand.removeAttribute("href"); }
 }
