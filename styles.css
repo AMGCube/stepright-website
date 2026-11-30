@@ -1267,3 +1267,5 @@ p {
 .why-how .n { padding-top: 2px; font-size: 13px; font-weight: 800; color: var(--yellow); }
 .why-how strong { display: block; font-size: 16px; }
 .why-how .d { display: block; margin-top: 3px; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.84); }
+
+.hero-phone { margin: 12px 0 0; font-size: 14px; color: rgba(255,255,255,0.8); }
