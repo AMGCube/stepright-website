@@ -1433,3 +1433,59 @@ h1, h2 { font-weight: 800; }
 
 .contact-alt { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
 .contact-alt a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== 2026-12-03 Trade page layout: spec label hero, story + how, two-column FAQ ===== */
+.page-trade .trade-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 48px; align-items: center; width: var(--page); margin: 92px auto 0; padding: 56px 48px; background: var(--navy); color: #fff; }
+.page-trade .trade-hero .crumb { margin: 0 0 16px; color: var(--yellow); font-family: var(--mono); font-size: 12px; }
+.page-trade .trade-hero .crumb a { text-decoration: underline; }
+.page-trade .trade-hero h1 { margin: 0; font-size: clamp(34px, 4.6vw, 58px); line-height: 1; letter-spacing: -0.02em; }
+.page-trade .th-sub { max-width: 46ch; margin: 18px 0 0; color: rgba(255, 255, 255, 0.82); font-size: 17px; line-height: 1.55; }
+.page-trade .hero-actions { margin-top: 28px; }
+
+/* spec card, modelled on the pallet label */
+.th-label { padding: 26px 26px 22px; border: 1px solid rgba(0, 0, 0, 0.08); background: #fff; color: var(--ink); text-align: center; box-shadow: 0 18px 40px rgba(3, 15, 28, 0.35); }
+.th-label p { margin: 0; }
+.th-label .lb-top { color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+.th-label .lb-name { margin-top: 4px; font-family: var(--display); font-size: 17px; font-stretch: 112%; font-weight: 700; }
+.th-label .lb-big { margin: 10px 0 14px; color: var(--navy); font-family: var(--display); font-size: 76px; font-stretch: 125%; font-weight: 900; line-height: 0.9; letter-spacing: -0.03em; }
+.th-label .lb-big span { margin-left: 4px; font-size: 26px; font-weight: 700; letter-spacing: 0; }
+.lb-spec { margin: 0; border-top: 2px solid var(--ink); text-align: left; }
+.lb-spec div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.lb-spec dt { color: var(--muted); }
+.lb-spec dd { margin: 0; font-family: var(--mono); font-size: 13px; text-align: right; }
+.th-label .lb-foot { margin-top: 12px; color: var(--navy); font-size: 13px; font-weight: 600; }
+
+/* story + how we work */
+.page-trade .story { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; margin-top: 24px; }
+.page-trade .story h2 { margin: 0 0 18px; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.02; }
+.page-trade .story-text p { max-width: 50ch; margin: 0 0 12px; font-size: 16px; line-height: 1.65; }
+.page-trade .story-text .why-proof { margin: 0; color: var(--navy); font-weight: 700; }
+.story-how > h3 { margin: 6px 0 16px; font-size: 20px; }
+.how-list { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.how-list li { padding-top: 12px; border-top: 1px solid var(--line); }
+.how-list li:first-child { border-top: var(--rule); }
+.how-list h3 { margin: 0 0 4px; font-size: 17px; }
+.how-list p { max-width: 52ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+/* FAQ, two columns */
+.page-trade .faq { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr); gap: 48px; align-items: start; }
+.faq-head { position: sticky; top: 110px; }
+.faq-head h2 { margin: 0 0 12px; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.02; }
+.faq-head p { margin: 0; color: var(--muted); }
+.faq-head a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.page-trade .q-n { display: none; }
+.page-trade .q summary { grid-template-columns: 1fr 28px; }
+.page-trade .q-a { padding: 0 44px 22px 4px; }
+
+@media (max-width: 900px) {
+  .page-trade .trade-hero { grid-template-columns: 1fr; gap: 28px; padding: 32px 22px; }
+  .page-trade .story, .page-trade .faq { grid-template-columns: 1fr; gap: 24px; }
+  .faq-head { position: static; }
+}
+@media (max-width: 640px) {
+  .page-trade .trade-hero { width: 100%; margin-top: 68px; }
+  .page-trade .trade-hero h1 { font-size: 36px; }
+  .page-trade .hero-actions { display: grid; gap: 10px; }
+  .page-trade .hero-actions .button { width: 100%; justify-content: center; }
+  .th-label .lb-big { font-size: 64px; }
+}
